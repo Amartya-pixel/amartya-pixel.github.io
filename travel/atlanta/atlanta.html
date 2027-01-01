@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlanta | Amartya Basu</title>
+<meta name="author" content="Amartya Basu">
+<link rel="icon" type="image/png" href="../../resources/website_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --page: #f7f3f3;
+  --text: #231c1d;
+  --muted: #6a5f60;
+  --accent: #a31f34;
+  --line: #e2d6d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.column { max-width: 832px; margin: 0 auto; padding: 0 24px; }
+
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Article */
+main.column { padding-top: 48px; padding-bottom: 80px; }
+h1, h2 { font-family: 'Merriweather', Georgia, serif; font-weight: 700; line-height: 1.35; }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 32px); }
+h2 { margin: 48px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 21px; }
+p { margin: 0 0 18px; }
+.date { margin: 8px 0 14px; color: var(--muted); font-size: 15px; }
+.summary { margin-bottom: 20px; color: var(--muted); font-style: italic; }
+
+/* Photos */
+figure { margin: 28px 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: center; }
+
+.photo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 28px 0; }
+.photo-row figure { margin: 0; }
+.photo-row img { aspect-ratio: 1; object-fit: cover; }
+
+/* Shown in place of a photo until its file exists */
+.empty img { display: none; }
+.empty a { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 12px; border: 1px dashed var(--muted); border-radius: 6px; color: var(--muted); font-size: 14px; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.photo-row .empty a { aspect-ratio: 1; }
+.empty a::after { content: "Add " attr(href); }
+
+/* Videos */
+.video video { display: block; width: 100%; max-height: 560px; border-radius: 6px; background: #000; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
+.video.empty video { display: none; }
+.video.empty::before { content: "Add " attr(data-file); display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--muted); border-radius: 6px; color: var(--muted); font-size: 14px; }
+
+.resources:not(:has(li)) { display: none; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .photo-row { grid-template-columns: 1fr; }
+  .photo-row img, .photo-row .empty a { aspect-ratio: 4 / 3; }
+}
+
+/* Title block */
+.trip-head { margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.trip-head h1 { font-size: clamp(38px, 8vw, 54px); line-height: 1.15; letter-spacing: -0.02em; }
+.trip-meta { display: flex; flex-wrap: wrap; margin: 14px 0 18px; font-size: 16px; line-height: 1.3; }
+.trip-meta span { color: var(--accent); font-weight: 500; }
+.trip-meta time { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--muted); color: var(--muted); }
+.trip-summary { margin: 0; font-size: 20px; line-height: 1.5; }
+
+/* Collage: landscape photos stacked on the left, portrait videos on the right */
+.collage { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; margin: 28px 0; }
+.collage figure { margin: 0; }
+.collage-photos { display: flex; flex-direction: column; gap: 16px; }
+.collage-photos figure { flex: 1; display: flex; flex-direction: column; }
+.collage-photos a { position: relative; flex: 1; aspect-ratio: auto; }
+.collage-photos img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.collage video { aspect-ratio: 9 / 16; max-height: none; object-fit: cover; }
+.collage .video.empty::before { aspect-ratio: 9 / 16; padding: 12px; text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .collage { grid-template-columns: 1fr 1fr; }
+  .collage-photos { grid-column: 1 / -1; }
+  .collage-photos a { flex: none; aspect-ratio: 3 / 2; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="column">
+  <article>
+
+    <!-- TITLE, DATE, SUMMARY -->
+        <header class="trip-head">
+      <h1>Atlanta</h1>
+      <p class="trip-meta"><span>Georgia, USA</span><time datetime="2026-02">February 2026</time></p>
+      <p class="trip-summary">My trip for HotMobile 2026, and a look around the city.</p>
+    </header>
+    <!-- STORY: replace the sample text. Rename, add or delete sections as you like.
+         To link something: <a href="https://example.com">text</a> -->
+    <p>I was in Atlanta for <a href="https://www.hotmobile.org/2026/">HotMobile 2026</a>, the 27th International Workshop on Mobile Computing Systems and Applications. Our paper there was <a href="https://dl.acm.org/doi/abs/10.1145/3789514.3792054">Beyond-Voice: Leveraging Articulatory Motion for Next-Gen AI Assistants</a>, with Tanmay Srivastava and Shubham Jain.</p>
+    <h2>Around the city</h2>
+    <p>Write about your first impressions of the city and the places you visited.</p>
+
+      <!-- THREE PHOTOS IN A ROW (shown as squares; clicking opens the full photo) -->
+      <div class="photo-row">
+        <figure>
+          <a href="photos/B885D5A3-7054-4658-9FA0-1418D8AF0206.JPG"><img src="photos/B885D5A3-7054-4658-9FA0-1418D8AF0206.JPG" alt="Atlanta, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 1</figcaption>
+        </figure>
+        <figure>
+          <a href="photos/18F3E556-854D-45A8-848F-621EB40BC724.jpg"><img src="photos/18F3E556-854D-45A8-848F-621EB40BC724.jpg" alt="Atlanta, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 2</figcaption>
+        </figure>
+        <figure>
+          <a href="photos/FD2C7B3D-15CE-4F00-B21F-FC88C36C7963.jpg"><img src="photos/FD2C7B3D-15CE-4F00-B21F-FC88C36C7963.jpg" alt="Atlanta, photo 3" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 3</figcaption>
+        </figure>
+      </div>
+
+
+
+    <!-- HOTMOBILE 2026 -->
+    <h2>HotMobile 2026</h2>
+    
+      <!-- VIDEO FROM YOUTUBE: copy this block below the comment and replace VIDEO_ID with the
+           code from the video's link (the part after watch?v=).
+
+      <figure class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="What the video shows" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>Caption</figcaption>
+      </figure>
+      -->
+
+
+            <!-- COLLAGE: 2 landscape photos on the left, 2 portrait videos on the right -->
+      <div class="collage">
+        <div class="collage-photos">
+          <figure>
+            <a href="photos/BF1CAAB6-0144-41A6-9CDF-B199242B9C56.jpg"><img src="photos/BF1CAAB6-0144-41A6-9CDF-B199242B9C56.jpg" alt="Atlanta, photo 5" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 5</figcaption>
+          </figure>
+          <figure>
+            <a href="photos/6475AF78-5107-4892-A00A-F5B7C587D25E.jpg"><img src="photos/6475AF78-5107-4892-A00A-F5B7C587D25E.jpg" alt="Atlanta, photo 7" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 7</figcaption>
+          </figure>
+        </div>
+        <figure class="video" data-file="photos/F2CB5F37-78D9-44EC-BEA5-2ADBE4CD8356.mp4">
+          <video src="photos/F2CB5F37-78D9-44EC-BEA5-2ADBE4CD8356.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 1</figcaption>
+        </figure>
+        <figure class="video" data-file="photos/DD698F90-DBCD-4450-8283-A7044FF3E672.mp4">
+          <video src="photos/DD698F90-DBCD-4450-8283-A7044FF3E672.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 2</figcaption>
+        </figure>
+      </div>
+
+
+    <!-- GEORGIA AQUARIUM -->
+    <h2>Georgia Aquarium</h2>
+    <p>Write about your visit to the <a href="https://www.georgiaaquarium.org/">Georgia Aquarium</a>: what you saw and what stayed with you.</p>
+
+      <div class="collage">
+        <div class="collage-photos">
+          <figure>
+            <a href="photos/aquarium-1.jpg"><img src="photos/aquarium-1.jpg" alt="Georgia Aquarium, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 1</figcaption>
+          </figure>
+          <figure>
+            <a href="photos/aquarium-2.jpg"><img src="photos/aquarium-2.jpg" alt="Georgia Aquarium, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 2</figcaption>
+          </figure>
+        </div>
+        <figure class="video" data-file="photos/aquarium-1.mp4">
+          <video src="photos/F08DD37A-BF85-4689-A60C-29CE0F6ADA46.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 1</figcaption>
+        </figure>
+        <figure class="video" data-file="photos/aquarium-2.mp4">
+          <video src="photos/659C2191-5680-4B22-8D57-5998269207C8.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 2</figcaption>
+        </figure>
+      </div>
+
+    <!-- GEORGIA TECH -->
+    <h2>Georgia Institute of Technology</h2>
+    <p>Write about your visit to <a href="https://www.gatech.edu/">Georgia Tech</a>: the campus, the labs and the people you met.</p>
+
+      <div class="collage">
+        <div class="collage-photos">
+          <figure>
+            <a href="photos/gatech-1.jpg"><img src="photos/gatech-1.jpg" alt="Georgia Tech, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 1</figcaption>
+          </figure>
+          <figure>
+            <a href="photos/gatech-2.jpg"><img src="photos/gatech-2.jpg" alt="Georgia Tech, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
+            <figcaption>Caption for photo 2</figcaption>
+          </figure>
+        </div>
+        <figure class="video" data-file="photos/gatech-1.mp4">
+          <video src="photos/gatech-1.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 1</figcaption>
+        </figure>
+        <figure class="video" data-file="photos/gatech-2.mp4">
+          <video src="photos/gatech-2.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 2</figcaption>
+        </figure>
+      </div>
+
+    <h2>Final note</h2>
+    <p>Close with what you will remember, and anyone you want to thank.</p>
+
+    <!-- RESOURCES: hidden until you add a line like this inside the <ul>:
+         <li><a href="resources/itinerary.pdf">Itinerary</a></li> -->
+    <section class="resources">
+      <h2>Resources</h2>
+      <ul></ul>
+    </section>
+
+  </article>
+</main>
+
+</body>
+</html>
