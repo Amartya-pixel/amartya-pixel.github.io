@@ -92,6 +92,23 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height:
 .collage-photos img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .collage video { aspect-ratio: 9 / 16; max-height: none; object-fit: cover; }
 .collage .video.empty::before { aspect-ratio: 9 / 16; padding: 12px; text-align: center; overflow-wrap: anywhere; }
+
+
+/* Photos only: every photo keeps its own shape, and each row lines up at one height */
+.photo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 28px 0; }
+.photo-grid figure { --r: 1.5; flex: calc(var(--r) * 100) 1 calc(var(--r) * 230px); max-width: calc(var(--r) * 400px); min-width: 0; margin: 0; }
+.photo-grid img, .photo-grid .empty a { width: 100%; aspect-ratio: var(--r); }
+
+
+/* Three portrait videos side by side; on phones, swipe sideways to see them all */
+.video-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.video-row figure { margin: 0; }
+.video-row video, .video-row .video.empty::before { aspect-ratio: 9 / 16; max-height: none; object-fit: cover; }
+@media (max-width: 560px) {
+  .video-row { grid-template-columns: repeat(3, 62%); overflow-x: auto; scroll-snap-type: x proximity; }
+  .video-row figure { scroll-snap-align: start; }
+}
+
 @media (max-width: 560px) {
   .collage { grid-template-columns: 1fr 1fr; }
   .collage-photos { grid-column: 1 / -1; }
@@ -178,11 +195,11 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height:
       <div class="collage">
         <div class="collage-photos">
           <figure>
-            <a href="photos/aquarium-1.JPG"><img src="photos/aquarium-1.JPG" alt="Georgia Aquarium, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
+            <a href="photos/4A48D7B2-9A0F-410B-BCB3-7288BE437257.JPG"><img src="photos/4A48D7B2-9A0F-410B-BCB3-7288BE437257.JPG" alt="Georgia Aquarium, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
             <figcaption>Caption for photo 1</figcaption>
           </figure>
           <figure>
-            <a href="photos/aquarium-2.JPG"><img src="photos/aquarium-2.JPG" alt="Georgia Aquarium, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
+            <a href="photos/0875A195-500E-48F0-BE51-18312828434A.JPG"><img src="photos/0875A195-500E-48F0-BE51-18312828434A.JPG" alt="Georgia Aquarium, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
             <figcaption>Caption for photo 2</figcaption>
           </figure>
         </div>
@@ -196,28 +213,58 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height:
         </figure>
       </div>
 
+
+
+      <!-- THREE PORTRAIT VIDEOS -->
+
+      <h2>Robots around town</h2>
+      <div class="video-row">
+        <figure class="video" data-file="photos/FFF2E558-D09B-4D20-B3B8-211FA92520F1.MP4">
+          <video src="photos/FFF2E558-D09B-4D20-B3B8-211FA92520F1.MP4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 1</figcaption>
+        </figure>
+        <figure class="video" data-file="photos/E7748D16-79D4-40C8-B09B-9585246B560F.MP4">
+          <video src="photos/E7748D16-79D4-40C8-B09B-9585246B560F.MP4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 2</figcaption>
+        </figure>
+        <figure class="video" data-file="photos/38A2A949-3800-440C-9F49-3819F2B19066.MP4">
+          <video src="photos/38A2A949-3800-440C-9F49-3819F2B19066.MP4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
+          <figcaption>Caption for video 3</figcaption>
+        </figure>
+      </div>
+
+
     <!-- GEORGIA TECH -->
     <h2>Georgia Institute of Technology</h2>
     <p>Write about your visit to <a href="https://www.gatech.edu/">Georgia Tech</a>: the campus, the labs and the people you met.</p>
 
-      <div class="collage">
-        <div class="collage-photos">
-          <figure>
-            <a href="photos/gatech-1.jpg"><img src="photos/gatech-1.jpg" alt="Georgia Tech, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
-            <figcaption>Caption for photo 1</figcaption>
-          </figure>
-          <figure>
-            <a href="photos/gatech-2.jpg"><img src="photos/gatech-2.jpg" alt="Georgia Tech, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
-            <figcaption>Caption for photo 2</figcaption>
-          </figure>
-        </div>
-        <figure class="video" data-file="photos/gatech-1.mp4">
-          <video src="photos/gatech-1.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
-          <figcaption>Caption for video 1</figcaption>
+            <div class="photo-grid">
+        <figure>
+          <a href="photos/F0406689-EA06-4480-9FFB-495C80523ABE.JPG"><img src="photos/F0406689-EA06-4480-9FFB-495C80523ABE.JPG" alt="Georgia Tech, photo 1" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 1</figcaption>
         </figure>
-        <figure class="video" data-file="photos/gatech-2.mp4">
-          <video src="photos/gatech-2.mp4#t=0.1" controls playsinline preload="metadata" onerror="this.closest('figure').classList.add('empty')"></video>
-          <figcaption>Caption for video 2</figcaption>
+        <figure>
+          <a href="photos/34CFAF43-72AC-4AF1-8C9A-7E224CDFE750.JPG"><img src="photos/34CFAF43-72AC-4AF1-8C9A-7E224CDFE750.JPG" alt="Georgia Tech, photo 2" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 2</figcaption>
+        </figure>
+        <figure>
+          <a href="photos/BFE01AD7-A953-4869-BCAA-45F429022923.JPG"><img src="photos/BFE01AD7-A953-4869-BCAA-45F429022923.JPG" alt="Georgia Tech, photo 3" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 3</figcaption>
+        </figure>
+        <figure>
+          <a href="photos/08B0F9CB-8F5D-4124-A90E-519F619D96B7.JPG"><img src="photos/08B0F9CB-8F5D-4124-A90E-519F619D96B7.JPG" alt="Georgia Tech, photo 4" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 4</figcaption>
+        </figure>
+        <figure>
+          <a href="photos/91B3B3EA-9FEE-4D54-B7CE-13677FAAA8FA.JPG"><img src="photos/91B3B3EA-9FEE-4D54-B7CE-13677FAAA8FA.JPG" alt="Georgia Tech, photo 4" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 4</figcaption>
+        </figure>
+
+        
+
+        <figure>
+          <a href="photos/3456876B-7DCD-416F-896E-C6F917BF0D2A.JPG"><img src="photos/3456876B-7DCD-416F-896E-C6F917BF0D2A.JPG" alt="Georgia Tech, photo 4" onerror="this.closest('figure').classList.add('empty')"></a>
+          <figcaption>Caption for photo 4</figcaption>
         </figure>
       </div>
 
@@ -234,5 +281,16 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; line-height:
   </article>
 </main>
 
+
+<script>
+// Gives each photo in a photo-grid a box that matches its real shape
+document.querySelectorAll('.photo-grid img').forEach(img => {
+  const fit = () => {
+    if (img.naturalWidth) img.closest('figure').style.setProperty('--r', img.naturalWidth / img.naturalHeight);
+  };
+  img.addEventListener('load', fit);
+  fit();
+});
+</script>
 </body>
 </html>
